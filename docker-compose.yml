@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: crisiscompiler_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///crisiscompiler.db
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - APP_ENV=production
+    volumes:
+      - ./sample_data:/app/sample_data
+      - ./generated_reports:/app/generated_reports
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: crisiscompiler_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

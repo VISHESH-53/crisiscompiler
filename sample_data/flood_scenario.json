@@ -1,0 +1,196 @@
+{
+  "scenario_id": "flood_north_district",
+  "name": "Urban Flood Emergency — North District",
+  "description": "Severe monsoon flash flood in the North District river basin, threatening residential sectors and critical transit arteries.",
+  "parameters": {
+    "evacuee_population": 1000,
+    "available_ambulances": 50,
+    "casualty_estimate": 140,
+    "primary_route": "North Bridge",
+    "primary_hospital": "Central Hospital",
+    "primary_shelter": "East Shelter",
+    "primary_comm": "Cellular/SMS"
+  },
+  "default_failures": [
+    {
+      "node_id": "bridge_north",
+      "failure_type": "blocked",
+      "severity": 1.0,
+      "reason": "Flash flood waters exceeded 4.5m clearance, structural compromise detected"
+    },
+    {
+      "node_id": "hosp_central",
+      "failure_type": "unavailable",
+      "severity": 1.0,
+      "reason": "Sub-level electrical and backup generator flooding, complete power loss"
+    },
+    {
+      "node_id": "comm_tower_north",
+      "failure_type": "disabled",
+      "severity": 1.0,
+      "reason": "Transmitter tower severed from main grid, cellular and SMS unreachable"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "zone_north_res",
+      "name": "North Residential Sector",
+      "type": "evacuation_point",
+      "status": "warning",
+      "capacity": 1000,
+      "current_load": 1000,
+      "coordinates": {"x": 120, "y": 80},
+      "description": "High-density residential neighborhood along riverbank"
+    },
+    {
+      "id": "bridge_north",
+      "name": "North Bridge",
+      "type": "bridge",
+      "status": "operational",
+      "capacity": 500,
+      "current_load": 0,
+      "coordinates": {"x": 300, "y": 140},
+      "description": "Primary multi-lane arterial bridge connecting North Sector to Downtown"
+    },
+    {
+      "id": "bridge_south",
+      "name": "South Bridge",
+      "type": "bridge",
+      "status": "operational",
+      "capacity": 350,
+      "current_load": 0,
+      "coordinates": {"x": 260, "y": 380},
+      "description": "Secondary transit bridge with elevated bypass clearance"
+    },
+    {
+      "id": "road_arterial_north",
+      "name": "Route 9 North Highway",
+      "type": "road",
+      "status": "operational",
+      "capacity": 600,
+      "current_load": 0,
+      "coordinates": {"x": 480, "y": 120},
+      "description": "Major expressway leading from North Bridge to medical and shelter hubs"
+    },
+    {
+      "id": "road_bypass_south",
+      "name": "South Ridge Bypass Road",
+      "type": "road",
+      "status": "operational",
+      "capacity": 400,
+      "current_load": 0,
+      "coordinates": {"x": 450, "y": 380},
+      "description": "Elevated perimeter road less prone to seasonal flooding"
+    },
+    {
+      "id": "hosp_central",
+      "name": "Central Hospital",
+      "type": "hospital",
+      "status": "operational",
+      "capacity": 200,
+      "current_load": 45,
+      "coordinates": {"x": 650, "y": 100},
+      "description": "Level-1 trauma center designated as primary casualty intake"
+    },
+    {
+      "id": "hosp_mercy",
+      "name": "Mercy General Hospital",
+      "type": "hospital",
+      "status": "operational",
+      "capacity": 150,
+      "current_load": 20,
+      "coordinates": {"x": 680, "y": 360},
+      "description": "Secondary healthcare facility on elevated southern bedrock"
+    },
+    {
+      "id": "shelter_east",
+      "name": "East Community Shelter",
+      "type": "shelter",
+      "status": "operational",
+      "capacity": 500,
+      "current_load": 50,
+      "coordinates": {"x": 670, "y": 220},
+      "description": "Primary regional evacuation auditorium and relief camp"
+    },
+    {
+      "id": "shelter_west",
+      "name": "West Civic Shelter",
+      "type": "shelter",
+      "status": "operational",
+      "capacity": 400,
+      "current_load": 30,
+      "coordinates": {"x": 580, "y": 480},
+      "description": "Reinforced gymnasium shelter facility with emergency supplies"
+    },
+    {
+      "id": "ecc_central",
+      "name": "Emergency Control Center",
+      "type": "control_center",
+      "status": "critical",
+      "capacity": 100,
+      "current_load": 25,
+      "coordinates": {"x": 420, "y": 250},
+      "description": "Municipal emergency command, dispatch and crisis coordination headquarters"
+    },
+    {
+      "id": "power_substation_main",
+      "name": "North Grid Power Substation",
+      "type": "power_station",
+      "status": "operational",
+      "capacity": 1000,
+      "current_load": 650,
+      "coordinates": {"x": 380, "y": 20},
+      "description": "Main electrical distribution plant supplying municipal sector"
+    },
+    {
+      "id": "comm_tower_north",
+      "name": "Cellular Tower Sector 4",
+      "type": "communication_tower",
+      "status": "operational",
+      "capacity": 2000,
+      "current_load": 800,
+      "coordinates": {"x": 220, "y": 220},
+      "description": "Primary 4G/5G cellular mast serving citizen alerts & SMS broadcasts"
+    },
+    {
+      "id": "comm_backup_radio",
+      "name": "Tactical VHF Radio Relay",
+      "type": "communication_tower",
+      "status": "operational",
+      "capacity": 500,
+      "current_load": 10,
+      "coordinates": {"x": 450, "y": 180},
+      "description": "Emergency services high-frequency radio repeater with battery backup"
+    },
+    {
+      "id": "station_ambulance_metro",
+      "name": "Metro Ambulance Station",
+      "type": "ambulance_station",
+      "status": "operational",
+      "capacity": 50,
+      "current_load": 50,
+      "coordinates": {"x": 330, "y": 280},
+      "description": "Central fleet depot with 50 operational paramedic emergency vehicles"
+    }
+  ],
+  "edges": [
+    {"source": "zone_north_res", "target": "bridge_north", "type": "evacuation_path", "distance_km": 3.2, "weight": 3.2, "bandwidth": 500},
+    {"source": "zone_north_res", "target": "bridge_south", "type": "secondary_path", "distance_km": 6.8, "weight": 6.8, "bandwidth": 350},
+    {"source": "bridge_north", "target": "road_arterial_north", "type": "evacuation_path", "distance_km": 2.1, "weight": 2.1, "bandwidth": 600},
+    {"source": "bridge_south", "target": "road_bypass_south", "type": "secondary_path", "distance_km": 2.5, "weight": 2.5, "bandwidth": 400},
+    {"source": "road_arterial_north", "target": "hosp_central", "type": "casualty_transfer", "distance_km": 1.8, "weight": 1.8, "bandwidth": 300},
+    {"source": "road_arterial_north", "target": "shelter_east", "type": "evacuation_path", "distance_km": 2.4, "weight": 2.4, "bandwidth": 500},
+    {"source": "road_bypass_south", "target": "hosp_mercy", "type": "casualty_transfer", "distance_km": 2.2, "weight": 2.2, "bandwidth": 250},
+    {"source": "road_bypass_south", "target": "shelter_west", "type": "evacuation_path", "distance_km": 3.1, "weight": 3.1, "bandwidth": 400},
+    {"source": "road_arterial_north", "target": "road_bypass_south", "type": "crossover_connector", "distance_km": 4.0, "weight": 4.0, "bandwidth": 200},
+    {"source": "shelter_east", "target": "shelter_west", "type": "relief_corridor", "distance_km": 3.5, "weight": 3.5, "bandwidth": 300},
+    {"source": "station_ambulance_metro", "target": "bridge_north", "type": "dispatch_route", "distance_km": 2.0, "weight": 2.0, "bandwidth": 50},
+    {"source": "station_ambulance_metro", "target": "bridge_south", "type": "dispatch_route", "distance_km": 2.8, "weight": 2.8, "bandwidth": 50},
+    {"source": "ecc_central", "target": "station_ambulance_metro", "type": "dispatch_command", "distance_km": 1.0, "weight": 1.0, "bandwidth": 100},
+    {"source": "ecc_central", "target": "comm_tower_north", "type": "telecom_link", "distance_km": 2.0, "weight": 2.0, "bandwidth": 1000},
+    {"source": "ecc_central", "target": "comm_backup_radio", "type": "radio_link", "distance_km": 1.5, "weight": 1.5, "bandwidth": 500},
+    {"source": "power_substation_main", "target": "hosp_central", "type": "power_feed", "distance_km": 3.0, "weight": 3.0, "bandwidth": 800},
+    {"source": "power_substation_main", "target": "comm_tower_north", "type": "power_feed", "distance_km": 2.5, "weight": 2.5, "bandwidth": 400},
+    {"source": "power_substation_main", "target": "ecc_central", "type": "power_feed", "distance_km": 2.2, "weight": 2.2, "bandwidth": 500}
+  ]
+}

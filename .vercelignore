@@ -1,0 +1,15 @@
+backend/venv/
+backend/*.db
+backend/tests/
+backend/run_tests.py
+backend/verify_api.py
+backend/test_upload.py
+**/__pycache__/
+**/*.pyc
+frontend/node_modules/
+frontend/dist/
+uploads/
+generated_reports/
+*.bat
+*.log
+.git/
