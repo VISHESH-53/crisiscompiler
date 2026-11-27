@@ -6,7 +6,7 @@
   "functions": {
     "api/index.py": {
       "includeFiles": "{backend/app/**,sample_data/**}",
-      "excludeFiles": "{backend/venv/**,backend/tests/**,backend/**/__pycache__/**,backend/*.db,frontend/**,uploads/**,generated_reports/**}"
+      "excludeFiles": "{backend/venv/**,backend/tests/**,backend/**/__pycache__/**,backend/*.db,frontend/**,uploads/**,generated_reports/**,sample_data/create_sample_pdf.py}"
     }
   },
   "rewrites": [
